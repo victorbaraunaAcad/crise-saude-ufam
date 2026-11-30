@@ -60,4 +60,29 @@ Versão legível dos dois logs gerados na fase de coleta. Os CSVs originais (fon
 | API IBGE - Períodos do agregado 4099 | https://servicodados.ibge.gov.br/api/v3/agregados/4099/periodos | 2026-09-19T20:48:43+00:00 | GET | {} | OK |  |  |
 | API IBGE - SIDRA (Desocupação) | https://servicodados.ibge.gov.br/api/v3/agregados/4099/periodos/202203\|202204\|202301\|202302\|202303\|202304\|202401\|202402\|202403\|202404/variaveis/4099?localidades=N3[13] | 2026-09-19T20:48:44+00:00 | GET | {"agregado": 4099, "variavel": 4099, "localidades": "N3[13]", "classificacao": null, "periodos": "202203..202404"} | OK | ./data/raw/api_ibge/desocupacao_raw.json | ea4156551f0b13372c79e3628a5eb42a02146b338010ba18bdf8cb66c94ecbbb |
 
-> **Ampliação da base (Fase 2):** nenhuma até o momento. Se houver, acrescentar as novas linhas aqui e em `dataset_card.md`.
+## 3. Ampliação da base (fase 2, nov/2026) — linhas novas do `proveniencia.csv`
+
+| Ampliação | Responsável | Notebook | Para quê |
+|---|---|---|---|
+| 1. Atlas Digital de Desastres (MIDR/S2iD) | Leonardo Brandão do Amarante | `notebooks/00_coleta_atlas.ipynb` | Marcar em que mês cada município do AM e do RS estava em seca ou enchente |
+| 2. DATASUS 2022–2023 (SIH, SIM, SINAN) e meses ausentes do AM | Gabriel Conceição dos Santos | `notebooks/00_coleta_datasus_ampliacao.ipynb` | Ter meses sem desastre para definir o "normal" de cada município |
+
+O código principal das duas coletas também está na seção 2 do `notebooks/01_eda.ipynb`.
+
+| fonte | url | metodo | parametros | n_linhas | arquivo_bruto | coletado_em |
+|---|---|---|---|---|---|---|
+| SIH | ftp://ftp.datasus.gov.br/RDAM2203.parquet … ftp://ftp.datasus.gov.br/RDAM2205.parquet (12 arquivos) | sih | {"state": "AM", "year": 2022, "month": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]} | 209258 | data/raw/sih_am_2022.parquet | 2026-11-27T18:32:31+00:00 |
+| SIH | ftp://ftp.datasus.gov.br/RDRS2205.parquet … ftp://ftp.datasus.gov.br/RDRS2308.parquet (24 arquivos) | sih | {"state": "RS", "year": [2022, 2023], "month": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]} | 1582442 | data/raw/sih_rs_2022_2023.parquet | 2026-11-27T18:33:23+00:00 |
+| SINAN - Leptospirose | https://nbg1.your-objectstorage.com/pysus/public/data/ftp/sinan/LEPT/2022/_/BR/LEPTBR22.parquet | arquivo_nacional_confiavel (fluxo único, contorna corrida do catálogo) | {"disease": "LEPT", "year": 2022} | 15192 | data/raw/sinan_lept_2022.parquet | 2026-11-27T18:33:26+00:00 |
+| SINAN - Dengue | https://nbg1.your-objectstorage.com/pysus/public/data/dadosgov/sinan/DENG/2022/_/BR/DENGBR22.parquet | arquivo_nacional_confiavel (fluxo único, contorna corrida do catálogo) | {"disease": "DENG", "year": 2022} | 1405095 | data/raw/sinan_deng_2022.parquet | 2026-11-27T18:33:33+00:00 |
+| SINAN - Zika | https://nbg1.your-objectstorage.com/pysus/public/data/dadosgov/sinan/ZIKA/2022/_/BR/ZIKABR22.parquet | arquivo_nacional_confiavel (fluxo único, contorna corrida do catálogo) | {"disease": "ZIKAB", "year": 2022} | 35804 | data/raw/sinan_zikab_2022.parquet | 2026-11-27T18:33:35+00:00 |
+| SINAN - Chikungunya | https://nbg1.your-objectstorage.com/pysus/public/data/dadosgov/sinan/CHIK/2022/_/BR/CHIKBR22.parquet | arquivo_nacional_confiavel (fluxo único, contorna corrida do catálogo) | {"disease": "CHIKB", "year": 2022} | 274331 | data/raw/sinan_chikb_2022.parquet | 2026-11-27T18:33:38+00:00 |
+| SINAN - Leptospirose | https://nbg1.your-objectstorage.com/pysus/public/data/ftp/sinan/LEPT/2023/_/BR/LEPTBR23.parquet | arquivo_nacional_confiavel (fluxo único, contorna corrida do catálogo) | {"disease": "LEPT", "year": 2023} | 20888 | data/raw/sinan_lept_2023.parquet | 2026-11-27T18:33:39+00:00 |
+| SINAN - Dengue | https://nbg1.your-objectstorage.com/pysus/public/data/dadosgov/sinan/DENG/2023/_/BR/DENGBR23.parquet | arquivo_nacional_confiavel (fluxo único, contorna corrida do catálogo) | {"disease": "DENG", "year": 2023} | 1645956 | data/raw/sinan_deng_2023.parquet | 2026-11-27T18:33:48+00:00 |
+| SINAN - Zika | https://nbg1.your-objectstorage.com/pysus/public/data/dadosgov/sinan/ZIKA/2023/_/BR/ZIKABR23.parquet | arquivo_nacional_confiavel (fluxo único, contorna corrida do catálogo) | {"disease": "ZIKAB", "year": 2023} | 36003 | data/raw/sinan_zikab_2023.parquet | 2026-11-27T18:33:50+00:00 |
+| SINAN - Chikungunya | https://nbg1.your-objectstorage.com/pysus/public/data/dadosgov/sinan/CHIK/2023/_/BR/CHIKBR23.parquet | arquivo_nacional_confiavel (fluxo único, contorna corrida do catálogo) | {"disease": "CHIKB", "year": 2023} | 266442 | data/raw/sinan_chikb_2023.parquet | 2026-11-27T18:33:52+00:00 |
+| sim | ftp://ftp.datasus.gov.br/DOAM2022.parquet | sim | {"state": "AM", "year": 2022} | 20155 | data/raw/DOAM2022.parquet | 2026-11-27T18:33:57+00:00 |
+| sim | ftp://ftp.datasus.gov.br/DORS2022.parquet; ftp://ftp.datasus.gov.br/DORS2023.parquet | sim | {"state": "RS", "year": [2022, 2023]} | 197612 | data/raw/DORS2023.parquet; data/raw/DORS2022.parquet | 2026-11-27T18:34:04+00:00 |
+| SIH | ftp://ftp.datasus.gov.br/RDAM2303.parquet | sih (complemento de meses ausentes em data/raw) | {"state": "AM", "year": 2023, "month": [3]} | 18782 | data/raw/RDAM2303.parquet | 2026-11-27T18:34:35+00:00 |
+| SIH | ftp://ftp.datasus.gov.br/RDAM2402.parquet | sih (complemento de meses ausentes em data/raw) | {"state": "AM", "year": 2024, "month": [2]} | 18532 | data/raw/RDAM2402.parquet | 2026-11-27T18:34:39+00:00 |
+| Atlas Digital de Desastres no Brasil (MIDR/Sedec, S2iD) | https://atlasdigital.mdr.gov.br | Download manual da planilha completa (Downloads) e leitura com pd.read_excel | {"arquivo": "BD_Atlas_1991_2025_v1.1_2026.08.06_Consolidado.xlsx", "aba": "Atlas Valores Originais", "ufs": ["AM", "RS"], "anos": [2022, 2024], "cobrade": [12100, 12200, 12300, 13214, 14110, 14120], "n_registros_tratados": 2117} | 76190 | data/raw/BD_Atlas_1991_2025_v1.1_2026.08.06_Consolidado.xlsx | 2026-11-25T21:21:43-04:00 |

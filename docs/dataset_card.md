@@ -1,5 +1,7 @@
 # Dataset Card
 
+> **Atualização (fase 2, nov/2026).** A base foi ampliada para responder à pergunta da fase de storytelling: *é possível prever se um município terá um mês com internações por doenças ligadas à água acima do seu normal, a partir do tipo de crise (seca ou enchente) e do perfil do município?* A análise passou a se concentrar no AM e no RS em 2022–2024; os dados do Centro-Oeste ficam como registro da fase de coleta. As mudanças estão na seção **A.7**.
+
 ## A.1 Identificação
 * **Nome da base:** Base Consolidada de Impactos Climáticos, Socioeconômicos e de Saúde (`base_consolidada_municipios`, `base_indicadores_uf_final` e bases temáticas regionais).
 * **Grupo / integrantes:** Leonardo Brandão do Amarante, Victor Henrique Maia Baraúna, Pedro Vinicius Weil Montenegro, Gabriel Conceição dos Santos
@@ -78,3 +80,44 @@
 * **Contém dados pessoais?:** Não. Os dados de saúde do SIH e SIM foram anonimizados na origem pelo DATASUS e sumarizados/agregados por código de município de residência e UF, impedindo a reidentificação de pacientes ou indivíduos.
 * **Restrições de uso / redistribuição:** Uso estritamente acadêmico, educacional e científico, respeitando os termos de reutilização das bases abertas governamentais e as políticas de direito autoral das fontes de notícias.
 * **robots.txt verificado?:** Sim. A conformidade ética de scraping foi tratada mediante verificação prévia do `robots.txt` de cada domínio via `urllib.robotparser`, com identificação explícita de `User-Agent` com contato acadêmico e imposição de um atraso mínimo (*delay*) de 2 segundos entre requisições para evitar sobrecarga aos servidores.
+
+## A.7 Ampliação da base (fase 2)
+
+### Novas fontes
+* **Fonte 4 - Atlas Digital de Desastres no Brasil (MIDR/Sedec, dados do S2iD)** — https://atlasdigital.mdr.gov.br. Download manual da planilha consolidada `BD_Atlas_1991_2025_v1.1_2026.08.06_Consolidado.xlsx` (aba "Atlas Valores Originais", 76.190 registros), salva sem edição em `data/raw/`. Licença: dados abertos governamentais. Notebook: `notebooks/00_coleta_atlas.ipynb` (Leonardo Brandão do Amarante).
+* **Fonte 5 - DATASUS 2022–2023 via PySUS** — SIH (internações) do AM em 2022 e do RS em 2022–2023, os dois meses do AM ausentes na fase de coleta (mar/2023 e fev/2024), SIM (óbitos) dos mesmos anos e SINAN (leptospirose, dengue, zika e chikungunya, arquivos nacionais) de 2022–2023. Notebook: `notebooks/00_coleta_datasus_ampliacao.ipynb` (Gabriel Conceição dos Santos).
+* O registro de cada coleta está em `docs/proveniencia.csv` e, em versão legível, na seção 3 de `docs/proveniencia.md`.
+
+### Novas tabelas
+| Arquivo | Linha representa | Linhas × colunas | Gerado em |
+| :--- | :--- | :--- | :--- |
+| `data/processed/atlas_eventos_am_rs_2022_2024.csv` | Um registro de desastre (seca ou enchente) em um município | 2.117 × 21 | `00_coleta_atlas.ipynb` |
+| `data/processed/datasus_mensal_am_rs_2022_2024.csv` | Um município em um mês (internações, óbitos e notificações) | 20.124 × 14 | `00_coleta_datasus_ampliacao.ipynb` |
+| `data/processed/base_modelagem.csv` | Um município em um mês, com eventos, "normal" e alvos | 20.124 × 21 | `01_eda.ipynb` |
+
+### Dicionário de `base_modelagem.csv` (variáveis novas)
+| Variável | Tipo | Descrição | Unidade |
+| :--- | :--- | :--- | :--- |
+| `mes` | Data | Mês da internação (jan/2022 a dez/2024) | AAAA-MM-01 |
+| `tipo_evento` | Texto | `seca`, `enchente` ou `nenhum`: evento da Defesa Civil em vigor no município (mês do desastre + 5 meses) | Categoria |
+| `meses_desde_inicio` | Numérico | Meses desde o início do evento em vigor (vazio sem evento) | Meses |
+| `danos_humanos_100k` | Numérico | Pessoas afetadas pelo desastre (danos humanos diretos do Atlas) | Por 100 mil hab. |
+| `drsai` | Numérico | Internações por DRSAI (CID-10 A00–A09, B15, A27, A90, A91, A97) de residentes do município | Internações |
+| `taxa_drsai_100k` | Numérico | `drsai` por 100 mil habitantes | Por 100 mil hab. |
+| `taxa_drsai_mes_anterior` | Numérico | Taxa do mês anterior (feature) | Por 100 mil hab. |
+| `esperado_drsai` | Numérico | Internações esperadas: média do município nos meses sem evento × fator sazonal do estado | Internações |
+| `excesso_drsai` | 0/1 | **Alvo de classificação**: 1 se `drsai` passou do percentil 95 de uma Poisson com média `esperado_drsai` | Binário |
+| `excesso_taxa_100k` | Numérico | **Alvo de regressão**: (`drsai` − `esperado_drsai`) por 100 mil habitantes | Por 100 mil hab. |
+| `renda` | Texto | Tercil de PIB per capita dentro do estado | Categoria |
+
+### Decisões
+* **Chuvas Intensas (COBRADE 1.3.2.1.4) contam como enchente**: sem esse código, a enchente de 2024 no RS ficaria com 56 municípios atingidos em vez de 469.
+* **Eventos com status "Registro"** (sem reconhecimento federal) foram mantidos: o desastre foi comunicado pelo município.
+* **Janela do evento de 6 meses**, pela validade de até 180 dias do decreto de situação de emergência.
+* **Mês pela data da internação** (`DT_INTER`), não pela competência de cobrança; só AIH tipo 1; só residentes do próprio estado.
+
+### Limitações novas
+* O Atlas não informa a data de fim do desastre, e município sem registro não é necessariamente município sem desastre (possível subnotificação).
+* Internações de nov–dez/2024 estão incompletas (cobranças de 2025 não coletadas) e ficaram fora da modelagem.
+* A população é de um único ano, aplicada aos três anos.
+
