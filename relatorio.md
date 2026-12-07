@@ -17,16 +17,23 @@
   - **PORTANTO:** um modelo simples, que olha o mês anterior, o tamanho do município e o tipo de crise, aponta os municípios de risco 3 vezes melhor que o acaso, e isso mostra onde a saúde precisa chegar primeiro.
 
 ## 3. Storyboard
-| # | Tempo | Ato | O que é dito (resumo) | Gráfico | Origem |
+O vídeo final tem 13 cenas. Os gráficos foram redesenhados para um público não técnico no `03_graficos_video.ipynb`, a partir das mesmas bases e resultados dos notebooks 01 e 02. As fotos e os vídeos de seca e enchente são ilustrativos.
+
+| # | Tempo | Ato | O que é dito (resumo) | Gráfico / imagem | Origem |
 |---|---|---|---|---|---|
-| 1 | 0:00–0:30 | Gancho | "Em 2023 o Rio Negro secou como nunca. Em 2024 o Rio Grande do Sul ficou debaixo d'água. Quando a água some ou sobra demais, quem adoece primeiro?" | Animação ilustrativa (seca e enchente) | — |
-| 2 | 0:30–1:15 | Contexto | As internações por doenças ligadas à água sobem quando os municípios entram em seca ou enchente; no RS, o pico de 2024 foi cinco vezes o normal | Doenças da água no tempo, com % de municípios em evento | `figures/fig1_drsai_e_eventos_no_tempo.png` (01_eda, seção 5) |
-| 3 | 1:15–2:00 | Contexto | A leptospirose no RS foi de cerca de 200 casos por mês para 3.520 em maio de 2024 | Notificações de leptospirose | `figures/fig2_leptospirose_rs.png` (01_eda, seção 5) |
-| 4 | 2:00–2:20 | Tensão | Com enchente, o hospital sai do normal em 11 de cada 100 meses, contra 5 sem desastre: 2,1 vezes mais | Meses acima do normal por situação | `figures/video_v1_enchente_tira_do_normal.png` (02_modelagem, seção 8) |
-| 5 | 2:20–2:45 | Tensão | "A gente achava que a pobreza decidiria. MAS, entre municípios pobres e ricos, a diferença quase some: quem decide é a água." | Meses acima do normal por renda | `figures/fig5_renda_e_excesso.png` (01_eda, seção 6) |
-| 6 | 2:45–3:30 | Resolução | Quem adoece primeiro: a leptospirose sai do normal logo nos primeiros meses da enchente, as respiratórias depois; crianças e idosos mais que dobram | Quem sai do normal primeiro | `figures/fig4_quem_sai_primeiro.png` (01_eda, seção 6) |
-| 7 | 3:30–4:15 | Resolução | O modelo: dos municípios que ele aponta como de maior risco, 38 em cada 100 realmente saíram do normal em 2024; ao acaso seriam 12 | O alerta do modelo | `figures/video_v2_alerta_do_modelo.png` (02_modelagem, seção 8) |
-| 8 | 4:15–5:00 | Desfecho | Quando sai o decreto de enchente, preparar os hospitais para a leptospirose nas primeiras semanas e para as respiratórias nos meses seguintes, com atenção a crianças e idosos. Limites: o modelo compara municípios, não pessoas, e mostra associação, não causa | — | — |
+| 1 | 0:00–0:06 | Gancho | Seca em Manaus e enchente no RS, com poucos meses de diferença | Foto dividida Manaus × Porto Alegre | — |
+| 2 | 0:06–0:35 | Gancho | Rio Negro no menor nível em 122 anos; a pergunta: quando a água some ou sobra demais, quem adoece primeiro? | Vídeos e fotos da seca e da enchente | — |
+| 3 | 0:35–0:50 | Contexto | Quase 3 milhões de internações em 559 cidades (2022–2024), cruzadas com a Defesa Civil | O que juntamos | `figures/video_c03_dados.png` (03_graficos_video) |
+| 4 | 0:50–1:20 | Contexto | Cada cidade tem o seu normal; passou da linha, o mês saiu do normal | Toda cidade tem um normal | `figures/video_c04_normal.png` (03_graficos_video) |
+| 5 | 1:20–1:44 | Contexto | As internações por doenças da água sobem na seca do AM e disparam na enchente do RS (quase 5x o normal em abr/2024) | Quando a crise chega, o hospital muda | `figures/video_c05_hospital_muda.png` (03_graficos_video) |
+| 6 | 1:44–2:24 | Contexto | Leptospirose no RS: de ~200 casos por mês para 3.520 em maio/2024 | Leptospirose no RS | `figures/video_c06_leptospirose.png` (03_graficos_video) |
+| 7 | 2:24–2:55 | Tensão | A aposta era a seca, MAS: sem desastre 5, seca 7, enchente 11 em cada 100 meses saem do normal | Meses fora do normal | `figures/video_c07_meses_fora_do_normal.png` (03_graficos_video) |
+| 8 | 2:55–3:07 | Tensão | Limitação: quem adoece e não chega ao hospital não aparece nos dados | Fotos da seca | — |
+| 9 | 3:07–3:40 | Tensão | Na enchente, cidades pobres e ricas saem do normal quase igual (11 e 10): quem decide é a água; compara cidades, não famílias | Na enchente, por renda | `figures/video_c09_renda.png` (03_graficos_video) |
+| 10 | 3:40–4:04 | Resolução | Leptospirose primeiro, respiratórias depois; crianças e idosos mais que dobram | Quem sai do normal primeiro | `figures/video_c10_quem_primeiro.png` (03_graficos_video) |
+| 11 | 4:04–4:50 | Resolução | O modelo olha três coisas; acerta 38 em cada 100 contra 12 no sorteio; deixa passar 2 em cada 3 casos | O modelo; sorteio × modelo | `figures/video_c11_tres_coisas.png`, `figures/video_c11_modelo.png` (03_graficos_video) |
+| 12 | 4:50–5:16 | Desfecho | Após o decreto de enchente: leptospirose nas primeiras semanas, respiratórias depois, atenção a crianças e idosos; na seca, ir até onde o barco não chega. Associação, não prova de causa | O relógio depois do decreto | `figures/video_c12_relogio.png` (03_graficos_video) |
+| 13 | 5:16–5:29 | Desfecho | A manchete acaba em semanas. A doença, não. | Quadro final com créditos | — |
 
 ## 4. Resultado e limitações
 - **Modelo que foi para o vídeo e por quê:** a regressão logística (classificação de "mês acima do normal"). Ela empatou com o gradient boosting no teste de 2024 (ROC-AUC 0,73 nos dois; o teste Bayesiano não mostrou vantagem clara) e é mais simples de explicar, com coeficientes que mostram a direção de cada variável.
