@@ -32,7 +32,7 @@ O vídeo final tem 13 cenas. Os gráficos foram redesenhados para um público n�
 | 9 | 3:07–3:40 | Tensão | Na enchente, cidades pobres e ricas saem do normal quase igual (11 e 10): quem decide é a água; compara cidades, não famílias | Na enchente, por renda | `figures/video_c09_renda.png` (03_graficos_video) |
 | 10 | 3:40–4:04 | Resolução | Leptospirose primeiro, respiratórias depois; crianças e idosos mais que dobram | Quem sai do normal primeiro | `figures/video_c10_quem_primeiro.png` (03_graficos_video) |
 | 11 | 4:04–4:50 | Resolução | O modelo olha três coisas; acerta 38 em cada 100 contra 12 no sorteio; deixa passar 2 em cada 3 casos | O modelo; sorteio × modelo | `figures/video_c11_tres_coisas.png`, `figures/video_c11_modelo.png` (03_graficos_video) |
-| 12 | 4:50–5:16 | Desfecho | Após o decreto de enchente: leptospirose nas primeiras semanas, respiratórias depois, atenção a crianças e idosos; na seca, ir até onde o barco não chega. Associação, não prova de causa | Vídeo ilustrativo de um posto de saúde ribeirinho | — |
+| 12 | 4:50–5:16 | Desfecho | Após o decreto de enchente: leptospirose nas primeiras semanas, respiratórias depois, atenção a crianças e idosos; na seca, ir até onde o barco não chega. Associação, não prova de causa | Vídeo ilustrativo enchente no RS | — |
 | 13 | 5:16–5:29 | Desfecho | A manchete acaba em semanas. A doença, não. | Quadro final com créditos | — |
 
 ## 4. Resultado e limitações
