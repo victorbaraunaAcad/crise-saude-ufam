@@ -4,7 +4,7 @@
 - Membros: Leonardo Brandão do Amarante (22551724), Victor Henrique Maia Baraúna (22554381), Pedro Vinicius Weil Montenegro (22551161), Gabriel Conceição dos Santos (22551152)
 - Tema da base: seca e enchente no Amazonas e no Rio Grande do Sul (2022–2024) e internações por doenças ligadas à água (SIH, SIM e SINAN/DATASUS), com perfil socioeconômico dos municípios (IBGE)
 - Houve ampliação da base? Sim. **Ampliação 1:** municípios atingidos por seca ou enchente, com data e tipo (Atlas Digital de Desastres / S2iD, 2.117 registros). **Ampliação 2:** SIH do AM em 2022 e do RS em 2022–2023, os dois meses do AM ausentes na coleta (mar/2023 e fev/2024), SIM e SINAN 2022–2023, como anos de referência
-- Link do vídeo (não listado):
+- Link do vídeo (não listado): https://youtu.be/lIzu0WgWIrQ
 
 ## 2. Pergunta, persona e Big Idea
 - **Pergunta norteadora:** É possível prever se um município terá um mês com internações por doenças ligadas à água acima do seu normal, a partir do tipo de crise (seca ou enchente), do tempo desde o início do evento e do perfil socioeconômico do município?
@@ -33,7 +33,7 @@ O vídeo final tem 13 cenas. Os gráficos foram redesenhados para um público n�
 | 10 | 3:40–4:04 | Resolução | Leptospirose primeiro, respiratórias depois; crianças e idosos mais que dobram | Quem sai do normal primeiro | `figures/video_c10_quem_primeiro.png` (03_graficos_video) |
 | 11 | 4:04–4:50 | Resolução | O modelo olha três coisas; acerta 38 em cada 100 contra 12 no sorteio; deixa passar 2 em cada 3 casos | O modelo; sorteio × modelo | `figures/video_c11_tres_coisas.png`, `figures/video_c11_modelo.png` (03_graficos_video) |
 | 12 | 4:50–5:16 | Desfecho | Após o decreto de enchente: leptospirose nas primeiras semanas, respiratórias depois, atenção a crianças e idosos; na seca, ir até onde o barco não chega. Associação, não prova de causa | Vídeo ilustrativo enchente no RS | — |
-| 13 | 5:16–5:29 | Desfecho | A manchete acaba em semanas. A doença, não. | Quadro final com créditos | — |
+| 13 | 5:16–5:35 | Desfecho | A manchete acaba em semanas. A doença, não. | Quadro final com créditos | — |
 
 ## 4. Resultado e limitações
 - **Modelo que foi para o vídeo e por quê:** a regressão logística (classificação de "mês acima do normal"). Ela empatou com o gradient boosting no teste de 2024 (ROC-AUC 0,73 nos dois; o teste Bayesiano não mostrou vantagem clara) e é mais simples de explicar, com coeficientes que mostram a direção de cada variável.
